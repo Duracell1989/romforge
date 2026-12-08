@@ -34,10 +34,7 @@ namespace RomForge.Core.Operations
                 return Result.Fail<MatchResult?>(renameResult.Errors);
 
             // GetRenameTarget only returns a target when ScannedRom is present.
-            ScannedRom updatedRom = match.ScannedRom! with
-            {
-                FilePath = target.Value.To,
-            };
+            ScannedRom updatedRom = match.ScannedRom! with { FilePath = target.Value.To };
             MatchResult updated = new MatchResult
             {
                 Game = match.Game,

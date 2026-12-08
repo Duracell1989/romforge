@@ -65,16 +65,11 @@ namespace RomForge.UI.UnitTests.ViewModels
         {
             List<string> processed = [];
 
-            int succeeded = await _runner.RunAsync(
-                Operation(
-                    ["a", "b", "c"],
-                    (t, _) =>
-                    {
-                        processed.Add(t);
-                        return Task.FromResult<string?>(null);
-                    }
-                )
-            );
+            int succeeded = await _runner.RunAsync(Operation(["a", "b", "c"], (t, _) =>
+                {
+                    processed.Add(t);
+                    return Task.FromResult<string?>(null);
+                }));
 
             succeeded.Should().Be(3);
             processed.Should().Equal("a", "b", "c");
@@ -197,16 +192,11 @@ namespace RomForge.UI.UnitTests.ViewModels
                     }
                 );
 
-            await _runner.RunAsync(
-                Operation(
-                    ["a", "b", "c"],
-                    (_, _) =>
-                    {
-                        processed++;
-                        return Task.FromResult<string?>(null);
-                    }
-                )
-            );
+            await _runner.RunAsync(Operation(["a", "b", "c"], (_, _) =>
+                {
+                    processed++;
+                    return Task.FromResult<string?>(null);
+                }));
 
             processedWhenShown.Should().Be(0, "the progress window must be shown before any item is processed");
             processed.Should().Be(3);
