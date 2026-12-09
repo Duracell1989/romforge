@@ -111,7 +111,7 @@ namespace RomForge.Core.Services
                         pWrongArchive.Value = r.IsWrongArchiveType ? 1 : 0;
                         pUntrimmed.Value = r.IsUntrimmed ? 1 : 0;
                         pReArchived.Value = r.IsReArchived ? 1 : 0;
-                        pLastModified.Value = (object?)r.ScannedRom?.LastModified?.ToString("O") ?? DBNull.Value;
+                        pLastModified.Value = (object?)r.ScannedRom?.LastModified?.ToString("O", CultureInfo.InvariantCulture) ?? DBNull.Value;
                         await ins.ExecuteNonQueryAsync();
                     }
                 }
@@ -267,7 +267,10 @@ namespace RomForge.Core.Services
                 cmd.Parameters.AddWithValue("@IsWrongArchiveType", result.IsWrongArchiveType ? 1 : 0);
                 cmd.Parameters.AddWithValue("@IsUntrimmed", result.IsUntrimmed ? 1 : 0);
                 cmd.Parameters.AddWithValue("@IsReArchived", result.IsReArchived ? 1 : 0);
-                cmd.Parameters.AddWithValue("@LastModified", (object?)result.ScannedRom?.LastModified?.ToString("O") ?? DBNull.Value);
+                cmd.Parameters.AddWithValue(
+                    "@LastModified",
+                    (object?)result.ScannedRom?.LastModified?.ToString("O", CultureInfo.InvariantCulture) ?? DBNull.Value
+                );
                 await cmd.ExecuteNonQueryAsync();
             }
             catch (SqliteException ex)
